@@ -68,9 +68,11 @@ def process_jinja2(ctx: PanelCtx):
 
 def sanitize_query_result(result):
     for i, row in enumerate(result):
-        for k, v in row._asdict().items():
+        row_dict = row._asdict()
+        for k, v in row_dict.items():
             if isinstance(v, Inventory):
-                result[i] = result[i]._replace(**{k: UNITS.apply_inventory(v)})
+                row_dict[k] = UNITS.apply_inventory(v)
+        result[i] = row_dict
 
 
 def sanitize_panel(ctx):
